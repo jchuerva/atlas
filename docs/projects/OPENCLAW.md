@@ -1,6 +1,6 @@
 # OpenClaw integration
 
-OpenClaw (Telegram) is the conversational UI. The OpenClaw AI Agent runs remotely and uses authenticated REST calls to Fovea and Iris. Catalog queries go through Fovea's catalog facade and the shared Go client; semantic queries go through Fovea's index. Iris resolves preferred versions and renders when supported. Existing authorized Synology media retrieval may be reused for HyperFrames video generation.
+OpenClaw (Telegram) is the conversational UI. The OpenClaw AI Agent runs remotely and uses authenticated REST calls to Fovea and Iris. Catalog and semantic queries go through Fovea's Python service and derived index. Iris resolves preferred versions and renders when supported. Existing authorized Synology media retrieval may be reused for HyperFrames video generation.
 
 ```mermaid
 sequenceDiagram

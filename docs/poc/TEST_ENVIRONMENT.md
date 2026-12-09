@@ -2,6 +2,8 @@
 
 Use official macOS Apple Silicon digiKam distribution and local SQLite. Record macOS, architecture, digiKam version, application path, database directory and library root. Prefer a separate macOS account or explicitly isolated catalog. Do not attach production collections.
 
+For Fovea checks, also record Python and package versions, model identity and revision, worker process count, configured concurrency and peak memory. Run model tests only against the isolated media above and keep provider credentials outside Git.
+
 ```text
 ~/AtlasPOC/
   database/

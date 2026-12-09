@@ -7,7 +7,7 @@ Atlas is a personal media management ecosystem built around digiKam, independent
 | Repository | Responsibility | Technology |
 |---|---|---|
 | [atlas](https://github.com/jchuerva/atlas) | Architecture, decisions, roadmap and cross-project coordination | Markdown, Mermaid |
-| [fovea](https://github.com/jchuerva/fovea) | Media analysis and semantic search | Go |
+| [fovea](https://github.com/jchuerva/fovea) | Media analysis and semantic search | Python |
 | [iris](https://github.com/jchuerva/iris) | Photo editing integration and recipe preservation | Go |
 | [vista](https://github.com/jchuerva/vista) | Responsive media browsing and search | React, TypeScript |
 | [digikam-db-go-client](https://github.com/jchuerva/digikam-db-go-client) | Access to native digiKam databases | Go |
