@@ -1,0 +1,3 @@
+# Vista — Web UI
+
+Responsive React/TypeScript application for desktop and mobile browsing. Consume Fovea and Iris REST APIs; never open SQLite directly. Proposed features: timeline, albums, tags, people, structured and semantic search, image/video viewer, logical RAW+JPEG and Live Photo presentation, preferred edited image, virtual version list and comparison. Reuse digiKam thumbnails if validated; otherwise use a derived cache. Live Photo playback requires explicit pairing and browser-compatible media handling. No photo editing engine or independent authoritative catalog. Authentication, pagination, lazy loading and accessible controls are required. UI details remain open.
