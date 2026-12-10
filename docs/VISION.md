@@ -1,6 +1,6 @@
 # Vision and requirements
 
-Atlas avoids rebuilding a complete Lightroom replacement. digiKam owns catalog management; Fovea enriches and searches media; Iris preserves editing recipes and publishes edited representations; Vista provides remote browsing. OpenClaw consumes REST capabilities and presents conversational interactions through Telegram.
+Atlas avoids rebuilding a complete Lightroom replacement. digiKam owns catalog management; Fovea is an all-Python service that enriches and searches media through a local operator UI and REST; Iris preserves editing recipes and publishes edited representations; Vista provides remote browsing. OpenClaw consumes REST capabilities and presents conversational interactions through Telegram.
 
 ## Accepted constraints
 
@@ -16,7 +16,7 @@ Atlas avoids rebuilding a complete Lightroom replacement. digiKam owns catalog m
 
 ## Proposed requirements
 
-Background processing, idempotent jobs, versioned models and recipes, responsive mobile web access, hybrid structured/vector search, safe publication of preferred edits, backups and recovery. Prefer local inference where practical; Azure is optional. Exact model, vector engine, editor and scheduling policy remain open.
+The first Fovea workflow is one cataloged photo with a local caption and provenance, without modifying the catalog or original. Later work adds controlled background processing, validated durable results and search. General requirements remain idempotent jobs, versioned models and recipes, responsive mobile web access, hybrid structured/vector search, safe publication of preferred edits, backups and recovery. Prefer local inference where practical; Azure is optional. Exact model, vector engine, editor and scheduling policy remain open.
 
 ## Non-goals
 

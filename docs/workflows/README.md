@@ -8,18 +8,21 @@ sequenceDiagram
   participant D as digiKam
   participant DB as Catalog
   participant F as Fovea
-  participant A as AI provider
+  participant W as Python model worker
+  participant A as Configured provider
   N->>D: New media available
   D->>DB: Scan and catalog
   F->>DB: Discover pending media
   F->>N: Read originals
-  F->>A: Analyze photos or frames
-  A-->>F: Metadata and vectors
-  F->>DB: Persist results
-  F->>F: Update derived index
+  F->>W: Analyze photos or frames
+  W->>A: Requested capability
+  A-->>W: Metadata and vectors
+  W-->>F: Results and model provenance
+  F-->>DB: Persist results after write validation
+  F->>F: Update derived index when durable embeddings exist
 ```
 
-Initial discovery depends on digiKam scanning. NAS outages must not be interpreted as deletions.
+The first photo workflow does not write results to the catalog. Durable writes and initial Fovea operational state remain separate: analysis records belong in the catalog after validation, while resumable job state and configuration use service-owned JSON. Initial discovery depends on digiKam scanning. NAS outages must not be interpreted as deletions.
 
 ## Photo editing
 

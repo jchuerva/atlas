@@ -55,3 +55,9 @@ Vista and OpenClaw consume REST; defer MCP.
 digikam-db-go-client covers all four native digiKam databases, not Fovea index or Iris cache.
 
 **Consequences:** Auxiliary access initially read-only; implement incrementally.
+
+## 0010 — Fovea Python runtime and operator UI (Accepted)
+
+Fovea uses Python for its service, local operator UI, scheduling, persistence, indexing and provider integrations. Model inference runs in separately supervised Python processes and providers are selected independently by capability.
+
+**Consequences:** Fovea does not depend on the shared catalog client. The first workflow is local and read-only; durable catalog writes remain blocked on validation. Configuration and resumable operational state initially use service-owned JSON rather than another service database.

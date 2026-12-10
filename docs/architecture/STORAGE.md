@@ -7,6 +7,7 @@
 | recognition.db | digiKam | External read-only initially |
 | similarity.db | digiKam | External read-only initially |
 | fovea-index.db | Fovea | Derived, disposable |
+| Fovea configuration and job state JSON | Fovea | Service-owned, versioned local operational state |
 | Iris render cache | Iris | Derived, disposable |
 | Synology originals | User | Persistent, immutable during processing |
 | Published edits | Iris | Derived outputs; retain archival renders when exact reproduction matters |
@@ -24,7 +25,7 @@ Candidate mapping (verify exact schema and semantics for installed version): Ima
 | Fovea | `fovea.source`, `fovea.processing`, `fovea.analysis.photo`, `fovea.analysis.video`, `fovea.embedding.visual`, `fovea.embedding.text`, `fovea.frame.0001.analysis`, `fovea.frame.0001.embedding.visual` |
 | Iris | `iris.manifest`, `iris.version.<id>.metadata`, `iris.version.<id>.revision.<n>` |
 
-Use versioned JSON envelopes. Embeddings: model ID/revision, dimensions, normalization, source fingerprint, encoding, Float32 little-endian Base64 vector (proposed). Frame records include timestamp and sampling strategy. Recipes preserve exact native bytes, editor/version, source fingerprint, resource manifest and revision ID. Small resources may be inline; large required resources may need persistent content-addressed NAS storage and backup. No permanent sidecars is a target, not a reason to discard required resources.
+Use versioned JSON envelopes. Fovea analysis records include capability, provider/model identity and revision, processing-contract version, analysis time, source fingerprint and result status. A visible processed marker is not authoritative provenance by itself. Embeddings: model ID/revision, dimensions, normalization, source fingerprint, encoding, Float32 little-endian Base64 vector (proposed). Frame records include timestamp and sampling strategy. Fovea's configuration and resumable operational state are separate service-owned JSON files; define crash-safe updates, recovery and retention before production use. Recipes preserve exact native bytes, editor/version, source fingerprint, resource manifest and revision ID. Small resources may be inline; large required resources may need persistent content-addressed NAS storage and backup. No permanent sidecars is a target, not a reason to discard required resources.
 
 ## Logical media identity
 
