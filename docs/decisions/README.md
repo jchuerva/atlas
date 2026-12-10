@@ -60,4 +60,4 @@ digikam-db-go-client covers all four native digiKam databases, not Fovea index o
 
 Fovea uses Python for its service, local operator UI, scheduling, persistence, indexing and provider integrations. Model inference runs in separately supervised Python processes and providers are selected independently by capability.
 
-**Consequences:** Fovea does not depend on the Go catalog client. The first workflow is local and read-only; durable catalog writes remain blocked on validation. Configuration and resumable operational state initially use service-owned JSON rather than another service database.
+**Consequences:** Fovea does not depend on the shared catalog client. The first workflow is local and read-only; durable catalog writes remain blocked on validation. Configuration and resumable operational state initially use service-owned JSON rather than another service database.

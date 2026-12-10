@@ -1,6 +1,6 @@
 # Iris — Photo Editing Integration
 
-Go service; preserves native editing recipes, manages virtual versions and publishes selected edits. Users edit directly in an external editor; Fovea is not involved.
+Independent service that preserves native editing recipes, manages virtual versions and publishes selected edits. Users edit directly in an external editor; Fovea is not involved.
 
 ```mermaid
 flowchart TD

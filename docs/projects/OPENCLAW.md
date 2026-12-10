@@ -19,4 +19,4 @@ sequenceDiagram
   O-->>T: Preview for approval
 ```
 
-No direct remote SQL or Go library calls. No MCP in MVP. Agent operations should be read-only by default; publishing and other mutations require explicit authorization. Existing HyperFrames workflow remains external to Atlas.
+No direct remote SQL or catalog-client calls. No MCP in MVP. Agent operations should be read-only by default; publishing and other mutations require explicit authorization. Existing HyperFrames workflow remains external to Atlas.

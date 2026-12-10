@@ -1,6 +1,6 @@
 # Integration POC
 
-Validate the architectural foundation before implementing production services. This supersedes the earlier plugin POC. Use isolated catalog and real fixtures; no production writes, schema changes or plugin is permitted. The Go-client storage harness covers native catalog integration, while Fovea requires separate Python model, worker-isolation and operator-control checks.
+Validate the architectural foundation before implementing production services. This supersedes the earlier plugin POC. Use isolated catalog and real fixtures; no production writes, schema changes or plugin is permitted. The shared-client storage harness covers native catalog integration, while Fovea requires separate model, worker-isolation and operator-control checks.
 
 | Test | Acceptance evidence |
 |---|---|

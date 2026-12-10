@@ -13,7 +13,7 @@ flowchart TD
 ```
 
 1. Validate isolated storage, lifecycle, concurrency, index rebuild and native versioning. Resolve blockers through ADRs.
-2. Implement shared Go client with verified catalog operations and compatibility tests for Iris; add auxiliary readers incrementally.
+2. Implement the shared catalog client with verified operations and compatibility tests for Iris; add auxiliary readers incrementally.
 3. Fovea photo baseline: isolated catalog discovery, supervised Python provider support and a local operator UI that captions one photo with provenance without catalog writes.
 4. Fovea operations and durability: repeatable background controls, provider-aware JSON job state, safe namespaced catalog records, embeddings and a derived index; keep catalog writes blocked until validation passes.
 5. Iris MVP: select one editor after roundtrip tests, preserve recipes, restore, publish preferred edit, REST. Can proceed independently of Fovea after the shared client gate.

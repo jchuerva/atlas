@@ -46,7 +46,7 @@ flowchart TD
   ED --> NAS
 ```
 
-Arrows indicate logical dependencies, not unrestricted permissions. The editor integration may be file-based rather than an API. Editors read originals and write recipes or derived outputs, not original pixels. OpenClaw and Vista access both catalog and semantic information through REST, never through remote SQLite files. The Go library is linked into Go consumers such as Iris, not deployed as a server.
+Arrows indicate logical dependencies, not unrestricted permissions. The editor integration may be file-based rather than an API. Editors read originals and write recipes or derived outputs, not original pixels. OpenClaw and Vista access both catalog and semantic information through REST, never through remote SQLite files. The catalog client library is linked into clients such as Iris, not deployed as a server.
 
 ## Repository dependencies
 
