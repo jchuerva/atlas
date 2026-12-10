@@ -52,7 +52,7 @@ Vista and OpenClaw consume REST; defer MCP.
 
 ## 0009 — Shared client scope (Accepted)
 
-digikam-db-go-client covers all four native digiKam databases, not Fovea index or Iris cache.
+digikam-db-client covers all four native digiKam databases, not Fovea index or Iris cache. Its implementation language remains undecided.
 
 **Consequences:** Auxiliary access initially read-only; implement incrementally.
 

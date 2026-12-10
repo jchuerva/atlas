@@ -10,7 +10,7 @@ Atlas is a personal media management ecosystem built around digiKam, independent
 | [fovea](https://github.com/jchuerva/fovea) | Media analysis and semantic search |
 | [iris](https://github.com/jchuerva/iris) | Photo editing integration and recipe preservation |
 | [vista](https://github.com/jchuerva/vista) | Responsive media browsing and search |
-| [digikam-db-go-client](https://github.com/jchuerva/digikam-db-go-client) | Access to native digiKam databases |
+| [digikam-db-client](https://github.com/jchuerva/digikam-db-client) | Access to native digiKam databases |
 
 Each project has its own lifecycle. OpenClaw and the photo editor are external applications, not Atlas repositories.
 

@@ -2,7 +2,7 @@
 
 ```mermaid
 flowchart TD
-  P[Integration and storage POC] --> C[digikam-db-go-client MVP]
+  P[Integration and storage POC] --> C[digikam-db-client MVP]
   P --> F[Fovea read-only photo MVP]
   C --> I[Iris MVP]
   F --> V[Vista MVP]
