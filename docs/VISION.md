@@ -16,7 +16,7 @@ Atlas avoids rebuilding a complete Lightroom replacement. digiKam owns catalog m
 
 ## Proposed requirements
 
-The first Fovea workflow is one cataloged photo with a local caption and provenance, without modifying the catalog or original. Later work adds controlled background processing, validated durable results and search. General requirements remain idempotent jobs, versioned models and recipes, responsive mobile web access, hybrid structured/vector search, safe publication of preferred edits, backups and recovery. Prefer local inference where practical; Azure is optional. Exact model, vector engine, editor and scheduling policy remain open.
+Fovea currently implements read-only discovery of cataloged photos. Its first planned AI integration is a Florence-2 caption trial for one local photo with provenance and no catalog or original-media writes; MobileCLIP image and text embeddings follow. Later work adds controlled background processing, validated durable results, sampled video-frame processing and semantic search across photos and videos. General requirements remain idempotent jobs, versioned models and recipes, responsive mobile web access, hybrid structured/vector search, safe publication of preferred edits, backups and recovery. Prefer local inference where practical; Azure is optional. Exact model variants and runtimes, vector engine, editor and scheduling policy remain open.
 
 ## Non-goals
 

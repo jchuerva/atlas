@@ -14,8 +14,9 @@ Validate the architectural foundation before implementing production services. T
 | Auxiliary reads | Inspect thumbnail, recognition and similarity mappings; no writes |
 | Derived index | Store deterministic vectors, build index, search, delete/rebuild from catalog alone; equivalent results |
 | Index updates | Incremental changes, deletions and interrupted rebuild recovery |
-| Model providers | Measure caption and embedding quality, latency, peak RAM, failure modes, cost, privacy and model/version provenance on isolated inputs |
+| Model providers | Validate Florence-2 captions first, then MobileCLIP image/text embeddings; measure quality, latency, peak RAM, failure modes, cost, privacy and model/version provenance on isolated inputs |
 | Provider configuration | Select providers independently by capability; reject unsupported assignments |
+| Semantic photo/video search | Match compatible MobileCLIP text queries to photo and sampled-video-frame embeddings, reject incompatible spaces, retain matched-frame timestamps and validate retrieval and video ranking |
 | Python runtime and isolation | Reproducible environment; a failed or exhausted model worker leaves the API and controls available |
 | Worker limits | Configured concurrency stays within measured memory limits; increasing jobs does not silently load extra model copies |
 | Discovery and controls | Selected catalog folders and scan intervals work; pause, resume, stop and skip preserve recoverable state |
