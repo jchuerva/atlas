@@ -14,9 +14,10 @@ Validate the architectural foundation before implementing production services. T
 | Auxiliary reads | Inspect thumbnail, recognition and similarity mappings; no writes |
 | Derived index | Store deterministic vectors, build index, search, delete/rebuild from catalog alone; equivalent results |
 | Index updates | Incremental changes, deletions and interrupted rebuild recovery |
-| Model providers | Validate Florence-2 captions first, then MobileCLIP image/text embeddings; measure quality, latency, peak RAM, failure modes, cost, privacy and model/version provenance on isolated inputs |
+| Model providers | Validate Florence-2 captions first, then benchmark the MobileCLIP recommendation on the 16 GB Mac mini M4: MobileCLIP2-S2 as the provisional balanced candidate, S0 as the faster fallback, S3 as the higher-quality alternative, original MobileCLIP-S3 as a v1 comparator and MobileCLIP2-B as a resource/dimension control; measure personal-library proxy quality, startup and steady latency, peak RAM, failure modes, cost, privacy and model/version provenance on isolated inputs |
 | Provider configuration | Select providers independently by capability; reject unsupported assignments |
-| Semantic photo/video search | Match compatible MobileCLIP text queries to photo and sampled-video-frame embeddings, reject incompatible spaces, retain matched-frame timestamps and validate retrieval and video ranking |
+| Model applicability | Record the exact Apple weight terms and resolve whether their research-only, non-commercial and revocable conditions permit the intended Fovea use; do not infer clearance from the MIT code license |
+| Semantic photo/video search | Match compatible text queries to photo and sampled-video-frame embeddings from the same model/revision, reject incompatible spaces, validate frame sampling and aggregation separately, retain matched-frame timestamps and validate retrieval and video ranking |
 | Python runtime and isolation | Reproducible environment; a failed or exhausted model worker leaves the API and controls available |
 | Worker limits | Configured concurrency stays within measured memory limits; increasing jobs does not silently load extra model copies |
 | Discovery and controls | Selected catalog folders and scan intervals work; pause, resume, stop and skip preserve recoverable state |
@@ -36,7 +37,8 @@ Use fake 4D vectors: landscape [1,0,0,0], beach video [0.9,0.1,0,0], portrait [0
 - Recipe loss on normal operations blocks database-only editing. Deletion/reimport needs tested recovery.
 - Native history failure may permit grouping fallback, but document reduced behavior.
 - Auxiliary read failure does not block initial catalog-only client.
-- A provider that exceeds the verified memory, quality, privacy or cost target blocks production use. Lost job state or a failed model worker that takes down operator controls also blocks production use.
+- A provider that exceeds the verified M4 memory, quality, latency, privacy or cost target blocks production use. Published iPhone 12 Pro Max latency and ImageNet/retrieval scores are not substitutes for target-host evidence. Unresolved model-term applicability also blocks production use. Lost job state or a failed model worker that takes down operator controls blocks production use.
+- No MobileCLIP variant, runtime or concurrency setting is selected until the recommendation's M4 and personal-library retrieval gates pass.
 - Test representative catalog sizes (1k, 10k, 100k, optionally 500k photos plus videos) for storage, RAM, latency and index rebuild. Synthetic benchmarks are not real-world performance proof.
 
 ## Evidence

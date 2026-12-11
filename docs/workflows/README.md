@@ -22,7 +22,7 @@ sequenceDiagram
   F->>F: Update derived index when durable embeddings exist
 ```
 
-The first photo workflow does not write results to the catalog. Durable writes and initial Fovea operational state remain separate: analysis records belong in the catalog after validation, while resumable job state and configuration use service-owned JSON. Initial discovery depends on digiKam scanning. NAS outages must not be interpreted as deletions.
+The first photo workflow does not write results to the catalog. Durable writes and initial Fovea operational state remain separate: analysis records belong in the catalog after validation, while resumable job state and configuration use service-owned JSON. For semantic search, photos and sampled video frames use a matching image encoder and revision to the text encoder. Fovea owns video sampling, frame aggregation and timestamp/parent-reference metadata; the model provider only supplies embeddings and is not a native video-understanding component. Initial discovery depends on digiKam scanning. NAS outages must not be interpreted as deletions.
 
 ## Photo editing
 
