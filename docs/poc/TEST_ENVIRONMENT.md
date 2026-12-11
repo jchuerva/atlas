@@ -1,8 +1,8 @@
 # Isolated test environment
 
-Use official macOS Apple Silicon digiKam distribution and local SQLite. Record macOS, architecture, digiKam version, application path, database directory and library root. Prefer a separate macOS account or explicitly isolated catalog. Do not attach production collections.
+Use official macOS Apple Silicon digiKam distribution and local SQLite. The intended model-validation host is a Mac mini M4 with 16 GB unified memory. Record macOS, architecture, RAM, digiKam version, application path, database directory and library root. Prefer a separate macOS account or explicitly isolated catalog. Do not attach production collections.
 
-For Fovea checks, also record Python and package versions, model identity and revision, worker process count, configured concurrency and peak memory. Run model tests only against the isolated media above and keep provider credentials outside Git.
+For Fovea checks, also record Python and package versions, model identity and revision, runtime/backend, checkpoint and embedding dimensions, worker process count, configured concurrency, startup and steady latency, peak memory, and the applicable model terms. Benchmark each candidate on the M4 instead of transferring published iPhone 12 Pro Max latency. Run model tests only against the isolated media above and keep provider credentials outside Git.
 
 ```text
 ~/AtlasPOC/

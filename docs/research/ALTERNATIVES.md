@@ -1,6 +1,6 @@
 # Research and alternatives
 
-This records prior design exploration, not a fresh verification of upstream releases. Recheck current source and documentation before implementation.
+This records prior design exploration and the pinned MobileCLIP source snapshot below. Recheck current source, versions, terms and documentation before implementation.
 
 | Alternative | Disposition | Rationale |
 |---|---|---|
@@ -17,6 +17,24 @@ This records prior design exploration, not a fresh verification of upstream rele
 | Permanent editor sidecars | Target excludes | Central recipe preservation; temporary files permitted |
 | Separate authoritative edit DB | Not selected | Additional irreplaceable store; revisit if catalog lifecycle tests fail |
 | MCP-first | Deferred | REST sufficient initially |
+
+## MobileCLIP model comparison
+
+[Fovea's canonical comparison](https://github.com/jchuerva/fovea/blob/main/docs/MOBILECLIP_COMPARISON.md) is the detailed record for all 14 released variants at the official Apple repository commit `48faa0fea4b08d74188b3841771aca6ff2c92852`: MobileCLIP v1 `S0`, `S1`, `S2`, `B`, `B-LT`, `S3`, `L-14` and `S4`; MobileCLIP2 `S0`, `S2`, `B`, `S3`, `L-14` and `S4`.
+
+| Evaluation role | Candidate | Atlas recommendation |
+|---|---|---|
+| Balanced first benchmark | MobileCLIP2-S2 | Provisional balanced candidate; not a selected model or runtime |
+| Faster fallback | MobileCLIP2-S0 | Benchmark when S2 misses latency or memory limits |
+| Higher-quality alternative | MobileCLIP2-S3 | Main quality-oriented v2 alternative |
+| v1 retrieval comparator | MobileCLIP-S3 | Keep as a control because larger original MobileCLIP models can outperform v2 on text-to-image retrieval |
+| Resource/dimension control | MobileCLIP2-B | Keep as a control because S3 does not dominate every resource dimension; B has fewer parameters, a smaller checkpoint and 512-d embeddings instead of S3's 768-d embeddings |
+
+This is a recommendation for validation, not implementation or production approval. Before selection, benchmark the candidates for photo and text retrieval on the target Mac mini M4 with 16 GB unified memory. Apple reports model latency on an iPhone 12 Pro Max; the comparison sources checked contain no verified M4 latency or memory result. Parameter counts and checkpoint sizes do not establish runtime memory, latency or safe concurrency. Published ImageNet, COCO and Flickr results, and aggregate benchmark scores, are proxies rather than evidence of quality on a personal media library. Photos and sampled video frames must use the same image/text model revision; Fovea owns video sampling, aggregation, timestamps and parent references separately from embedding generation.
+
+The repository's [MIT license](https://github.com/apple-aiml-research/ml-mobileclip/blob/48faa0fea4b08d74188b3841771aca6ff2c92852/LICENSE) covers code, while released weights use the separate [Apple Machine Learning Research Model License Agreement](https://github.com/apple-aiml-research/ml-mobileclip/blob/48faa0fea4b08d74188b3841771aca6ff2c92852/LICENSE_MODELS). That agreement limits use to research purposes, excludes commercial exploitation, product development and commercial product/service use, and is revocable. Whether those terms permit the intended Fovea use is unresolved; this is a deployment gate, not legal clearance.
+
+Source snapshot: [official repository](https://github.com/apple-aiml-research/ml-mobileclip/tree/48faa0fea4b08d74188b3841771aca6ff2c92852), its [results](https://github.com/apple-aiml-research/ml-mobileclip/tree/48faa0fea4b08d74188b3841771aca6ff2c92852/results), [v1 configs](https://github.com/apple-aiml-research/ml-mobileclip/tree/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip/configs), [v2 configs](https://github.com/apple-aiml-research/ml-mobileclip/tree/48faa0fea4b08d74188b3841771aca6ff2c92852/mobileclip2/model_configs), and the [MobileCLIP paper](https://arxiv.org/abs/2311.17049) and [MobileCLIP2 paper](https://arxiv.org/abs/2508.20691).
 
 ## Editor candidates
 

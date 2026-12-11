@@ -23,7 +23,7 @@ Each project has its own lifecycle. OpenClaw and the photo editor are external a
 - [API boundaries](docs/architecture/API.md)
 - [Roadmap](ROADMAP.md)
 - [Decisions](docs/decisions/README.md)
-- [Research and alternatives](docs/research/ALTERNATIVES.md)
+- [Research, alternatives and model comparison](docs/research/ALTERNATIVES.md)
 - [Integration POC](docs/poc/STORAGE_POC.md)
 - [Test environment](docs/poc/TEST_ENVIRONMENT.md)
 - [Agent instructions](AGENTS.md)
