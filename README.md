@@ -78,13 +78,12 @@ flowchart TB
     class DDB,RUNS,NAS green
 ```
 
-Dashed lines are planned integrations. See [all architecture diagrams](docs/architecture/DIAGRAMS.md).
+Dashed lines are planned integrations. See the [architecture overview](docs/architecture/OVERVIEW.md) for more detail.
 
 ## Start here
 
 - [Vision and requirements](docs/VISION.md)
 - [Architecture overview](docs/architecture/OVERVIEW.md)
-- [Architecture diagrams](docs/architecture/DIAGRAMS.md)
 - [Storage and data model](docs/architecture/STORAGE.md)
 - [Deployment and security](docs/architecture/DEPLOYMENT.md)
 - [API boundaries](docs/architecture/API.md)

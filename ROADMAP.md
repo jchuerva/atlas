@@ -2,14 +2,49 @@
 
 ```mermaid
 flowchart TD
-  P[Integration and storage POC] --> C[digikam-db-client MVP]
-  P --> F[Fovea photo and search milestones]
-  C --> I[Iris MVP]
-  F --> V[Vista MVP]
-  I --> V
-  F --> O[OpenClaw REST integration]
-  I --> O
-  O -. if needed .-> M[Future MCP]
+    A["0 · Atlas Foundation"]
+    B["1 · Catalog Integration<br/>read-only discovery ✔"]
+    C["2 · Fovea Core<br/>CLI + Florence-2 + safe apply"]
+    D["3 · MobileCLIP, Video & Live Photos"]
+    E["4 · Semantic Search & Fovea REST API"]
+    F["5 · Vista MVP"]
+    G["6 · OpenClaw Integration"]
+    H["7 · Iris MVP"]
+    I["8 · Advanced Catalog Management"]
+    J["9 · Memories & HyperFrames"]
+    K["10 · Atlas Ecosystem Expansion"]
+
+    A --> B
+    B --> C
+    C --> D
+    C --> E
+    D --> E
+
+    E --> F
+    E --> G
+    E --> H
+    B --> H
+
+    F --> I
+    C --> I
+
+    D --> J
+    G --> J
+    F --> J
+
+    H --> K
+    I --> K
+    J --> K
+
+    classDef foundation fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef core fill:#ede9fe,stroke:#7c3aed,color:#2e1065
+    classDef apps fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef advanced fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+
+    class A,B foundation
+    class C,D,E core
+    class F,G,H apps
+    class I,J,K advanced
 ```
 
 1. Validate isolated storage, lifecycle, concurrency, index rebuild and native versioning. Resolve blockers through ADRs.

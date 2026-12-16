@@ -65,6 +65,19 @@ sequenceDiagram
   I-->>U: Authorized media reference
 ```
 
+## Memories (possible workflow)
+
+```mermaid
+flowchart LR
+    U["User"] --> V["Vista"]
+    V --> S["Select photos / videos"]
+    S --> P["Preview<br/>low-resolution media"]
+    P -->|confirm| H["HyperFrames"]
+    N[("Synology · originals")] --> H
+    H --> M[("Synology · Memories · 4K")]
+    M --> V
+```
+
 ## RAW+JPEG and Live Photos
 
 Use verified capture identity and native relations; do not group by basename alone across collections. Prefer camera JPEG for browsing until an edit is published (proposed). For Live Photos, preserve both still and MOV, validate pairing identifiers when available, and expose motion separately if native playback is unavailable. Never assume every group represents one capture. Independent videos use timestamped frame analysis. Published edits should not appear as duplicate search results.

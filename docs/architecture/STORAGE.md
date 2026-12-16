@@ -12,6 +12,71 @@
 | Synology originals | User | Persistent, immutable during processing |
 | Published edits | Iris | Derived outputs; retain archival renders when exact reproduction matters |
 
+## Data architecture
+
+```mermaid
+flowchart TD
+    F["Fovea CLI"]
+    CA["Fovea catalog adapter"]
+    C["digikam-db-client"]
+    DK["digiKam"]
+
+    F --> CA
+
+    subgraph Native["digiKam · Native Databases"]
+        D1[("digikam4.db")]
+        D2[("thumbnails-digikam.db")]
+        D3[("recognition.db")]
+        D4[("similarity.db")]
+    end
+
+    DK --> D1
+    DK --> D2
+    DK --> D3
+    DK --> D4
+
+    CA -->|read-only discovery| D1
+    CA -->|"safe apply: ImageComments,<br/>florence/&lt;label&gt; tags, fovea/florence/* markers"| D1
+
+    CA -.->|future| C
+    C -.-> D1
+    C -.-> D2
+    C -.-> D3
+    C -.-> D4
+
+    subgraph Local["Fovea · Local State (no database)"]
+        R[("settings.yaml")]
+        RUNS[("runs/RUN_ID/*.json")]
+        G["Generated captions / tags"]
+        AP["Approved values"]
+        P["Model ID + revision · source path + SHA-256"]
+        RC["Receipts · errors · catalog backups"]
+
+        RUNS --- G
+        RUNS --- AP
+        RUNS --- P
+        RUNS --- RC
+    end
+
+    subgraph Future["Fovea · Planned"]
+        E["Image / text embeddings"]
+        VF["Sampled video frames"]
+        IDX[("Derived search index<br/>rebuildable")]
+        E --- IDX
+        VF --- IDX
+    end
+
+    F --> R
+    F <--> RUNS
+    F -.-> E
+    F -.-> VF
+
+    classDef planned fill:#f3f4f6,stroke:#6b7280,color:#374151,stroke-dasharray:5 5
+    class C,E,VF,IDX planned
+```
+
+Dashed lines and grey dashed nodes are planned, not implemented.
+
 ## Native catalog tables
 
 Candidate mapping (verify exact schema and semantics for installed version): Images, Albums, ImageMetadata, VideoMetadata, Tags, ImageTags, ImageComments, ImageRelations, ImageHistory, ImageProperties. Use native tags and comments for discoverability. Use ImageProperties for namespaced application data. Do not add tables, triggers or indices to digiKam databases.

@@ -3,24 +3,50 @@
 All-Python service that owns AI analysis and semantic search, not photo editing. Read-only catalog discovery and a loopback settings check are implemented. AI analysis, the broader operator controls and REST API, durable writes, semantic search and the derived index remain planned; real-catalog integration safety has not been validated.
 
 ```mermaid
-flowchart LR
-  UI[Local operator UI] --> API[REST API]
-  API --> CFG[Configuration and controls]
-  CFG --> D[Catalog discovery]
-  D --> Q[Bounded processing queue]
-  Q --> W[Supervised Python model worker]
-  W --> P[Capability-specific provider]
-  P --> R[Tags, descriptions and embeddings]
-  R -. after write validation .-> DB[(digikam4.db)]
-  Q --> J[(JSON operational state)]
-  CFG --> J
-  J --> UI
-  DB --> B[Derived index builder]
-  B --> IDX[(fovea-index.db)]
-  API --> S[Search]
-  S --> DB
-  S --> IDX
+flowchart TD
+    N["Image files / folders<br/>JPEG · PNG · TIFF · HEIC · RAW…"]
+    N --> W["fovea analyze / run"]
+
+    W --> T{"Media Type"}
+
+    T -->|Photo| P["Image Decoding<br/>Pillow · pillow-heif · rawpy"]
+    T -.->|Video| X["Frame Sampling"]
+    T -.->|Live Photo| L["Image + Video Association"]
+
+    L -.-> P
+    L -.-> X
+
+    subgraph AI["Local AI Models"]
+        FL["Florence-2 · supervised worker"]
+        MC["MobileCLIP / MobileCLIP2"]
+    end
+
+    P --> FL
+    P -.-> MC
+    X -.-> MC
+
+    FL --> A["Caption · Object tags"]
+    MC -.-> E["Embeddings"]
+
+    A --> R[("Run records · JSON<br/>generated / approved")]
+    R --> REV{"Review"}
+    REV -->|manual: edit approved| AP["fovea apply"]
+    REV -->|automatic: run| AP
+    AP --> CA["Catalog adapter<br/>path + SHA-256 match · backup"]
+    CA --> DB[("digikam4.db")]
+
+    E -.-> IDX[("Search index")]
+    IDX -.-> S["Semantic Search"]
+    S -.-> API["Fovea REST API"]
+
+    API -.-> V["Vista"]
+    API -.-> O["OpenClaw"]
+
+    classDef planned fill:#f3f4f6,stroke:#6b7280,color:#374151,stroke-dasharray:5 5
+    class X,L,MC,E,IDX,S,API,V,O planned
 ```
+
+Dashed lines and grey dashed nodes are planned, not implemented.
 
 Discovery currently finds cataloged photos in the configured catalog and folder scope; Fovea must not scan unrelated filesystem paths. The first planned AI workflow is one local photo: run a Florence-2 caption trial, show provider/model provenance and job state, and leave the catalog and originals unchanged. Video discovery and processing are later work.
 
