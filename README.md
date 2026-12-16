@@ -14,10 +14,77 @@ Atlas is a personal media management ecosystem built around digiKam, independent
 
 Each project has its own lifecycle. OpenClaw and the photo editor are external applications, not Atlas repositories.
 
+## Architecture
+
+```mermaid
+flowchart TB
+    subgraph Clients["User Interfaces"]
+        V["Vista"]
+        O["OpenClaw / Telegram"]
+        DK["digiKam Desktop"]
+        T["Terminal"]
+    end
+
+    subgraph Atlas["Atlas Ecosystem"]
+        F["Fovea · CLI"]
+        I["Iris"]
+        C["digikam-db-client"]
+
+        F -.-> C
+        I -.-> F
+    end
+
+    subgraph External["External Components"]
+        ED["Photo Editor"]
+        HF["HyperFrames"]
+        AI["Florence-2<br/>(MobileCLIP planned)"]
+    end
+
+    subgraph Storage["Data & Storage"]
+        DDB[("digiKam DBs")]
+        RUNS[("Fovea run records")]
+        NAS[("Synology NAS")]
+    end
+
+    O -.->|SSH · CLI| F
+    T -.-> F
+    V <-.->|REST| F
+
+    V -.-> I
+    I <-.-> ED
+
+    F --> AI
+    F <--> RUNS
+    F -->|safe apply| DDB
+
+    C -.-> DDB
+    DK <--> DDB
+
+    DK <--> NAS
+    F -->|read-only| NAS
+    ED <--> NAS
+
+    V -.-> HF
+    HF -.-> NAS
+
+    classDef blue fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef purple fill:#ede9fe,stroke:#7c3aed,color:#2e1065
+    classDef green fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef orange fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+
+    class V,O,DK,T blue
+    class F,I,C orange
+    class ED,HF,AI purple
+    class DDB,RUNS,NAS green
+```
+
+Dashed lines are planned integrations. See [all architecture diagrams](docs/architecture/DIAGRAMS.md).
+
 ## Start here
 
 - [Vision and requirements](docs/VISION.md)
 - [Architecture overview](docs/architecture/OVERVIEW.md)
+- [Architecture diagrams](docs/architecture/DIAGRAMS.md)
 - [Storage and data model](docs/architecture/STORAGE.md)
 - [Deployment and security](docs/architecture/DEPLOYMENT.md)
 - [API boundaries](docs/architecture/API.md)
